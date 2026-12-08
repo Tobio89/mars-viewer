@@ -3,12 +3,18 @@ export interface ToggleLegendProps {
   shape: "circle" | "square" | string;
 }
 
+export interface ToggleSwitchTooltipProps {
+  title: string;
+  content: string;
+}
+
 export interface ToggleSwitchProps {
   title: string;
   on: boolean;
   inactive: boolean;
-  onToggle: (newValue: boolean) => void;
   legend?: ToggleLegendProps;
+  tooltip?: ToggleSwitchTooltipProps;
+  onToggle: (newValue: boolean) => void;
 }
 
 export interface TitleSwitchProps {

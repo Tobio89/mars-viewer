@@ -2,6 +2,7 @@ import type {
   SectionSwitchProps,
   SwitchProps,
   TitleSwitchProps,
+  ToggleSwitchTooltipProps,
   ToggleLegendProps,
   ToggleSwitchProps,
 } from "./ToggleSwitch.types";
@@ -16,6 +17,17 @@ const thumbStyle = {
   unchecked: "bg-yellow-600 translate-x-[0px]",
 };
 
+const ToggleTooltip = ({ content }: ToggleSwitchTooltipProps) => {
+  return (
+    <div className="tooltip tooltip-bottom">
+      <div className="tooltip-content z-100 w-100 text-left">{content}</div>
+      <div className="flex items-center justify-center jus w-4 h-4 rounded-full border border-white text-center text-white opacity-85">
+        <span className="text-sm">?</span>
+      </div>
+    </div>
+  );
+};
+
 const SwitchButton = ({ checked, onChange }: SwitchProps) => {
   const trackStyleClass = `flex w-[34px] h-[14px] rounded-full relative z-20 ${
     checked ? trackStyle.checked : trackStyle.unchecked
@@ -28,11 +40,11 @@ const SwitchButton = ({ checked, onChange }: SwitchProps) => {
   return (
     <div className="flex flex-row items-center">
       <button
-        className="bg-transparent! border-0 p-0 m-0 cursor-pointer h-[40px] w-[64px] flex items-center justify-center"
+        className="bg-transparent! border-0 p-0 m-0 cursor-pointer h-10 w-16 flex items-center justify-center"
         onClick={() => onChange()}
       >
         <input type="checkbox" className="hidden" checked={checked} />
-        <span className="h-[36px] w-[44px] z-10 flex items-center justify-end">
+        <span className="h-9 w-11 z-10 flex items-center justify-end">
           <span className={trackStyleClass}>
             <span className={thumbStyleClass} />
           </span>
@@ -54,7 +66,7 @@ const ToggleLegend = ({ color, shape }: ToggleLegendProps) => {
   if (shape === "square") {
     return <div className={`w-4 h-4`} style={{ backgroundColor: color }} />;
   }
-  console.log("Legend provided but shape not supported");
+  console.warn("Legend provided but shape not supported");
   return null;
 };
 
@@ -76,13 +88,17 @@ const ToggleSwitch = ({
   inactive,
   onToggle,
   legend,
+  tooltip,
 }: ToggleSwitchProps) => {
   return (
     <div
-      className="flex flex-1 w-[100%] items-center justify-between"
+      className="flex flex-1 w-full items-center justify-between"
       style={{ opacity: inactive ? 0.6 : 1 }}
     >
       <ToggleLabel title={title} legend={legend} />
+      {tooltip && (
+        <ToggleTooltip title={tooltip.title} content={tooltip.content} />
+      )}
       <SwitchButton checked={on} onChange={() => onToggle(on)} />
     </div>
   );

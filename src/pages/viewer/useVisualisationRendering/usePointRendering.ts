@@ -30,8 +30,6 @@ const usePointRendering = () => {
     useVisualizationStore();
   const { updateTooltipData } = useTooltipState();
 
-  console.log({ drawMountains, drawMissionSites, master });
-
   const createPointLayers = useCallback(
     // (viewer: OpenSeadragon.Viewer): DeckLayer[] => {
     (): DeckLayer[] => {
@@ -66,7 +64,7 @@ const usePointRendering = () => {
                 updateTooltipData(null);
               }
             },
-          })
+          }),
         );
       }
       if (drawMissionSites) {
@@ -97,7 +95,7 @@ const usePointRendering = () => {
                 updateTooltipData(null);
               }
             },
-          })
+          }),
         );
       }
       return result;
@@ -111,7 +109,7 @@ const usePointRendering = () => {
       mountains,
       pointLayers,
       updateTooltipData,
-    ]
+    ],
   );
 
   return { createPointLayers };
