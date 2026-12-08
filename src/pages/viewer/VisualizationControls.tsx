@@ -64,6 +64,7 @@ const VisualizationControls = ({ config }: { config: VisualisationConfig }) => {
               key={cfg.label}
               title={cfg.label}
               legend={cfg.legend}
+              tooltip={cfg.tooltip}
               on={redChannel[ind]}
               onToggle={(val) => {
                 updateRedChannel(ind, !val);
@@ -87,6 +88,7 @@ const VisualizationControls = ({ config }: { config: VisualisationConfig }) => {
               key={cfg.label}
               title={cfg.label}
               legend={cfg.legend}
+              tooltip={cfg.tooltip}
               on={greenChannel}
               onToggle={(val) => {
                 updateGreenChannel(!val);
@@ -107,6 +109,7 @@ const VisualizationControls = ({ config }: { config: VisualisationConfig }) => {
               key={cfg.label}
               title={cfg.label}
               legend={cfg.legend}
+              tooltip={cfg.tooltip}
               inactive={!masterOn || !drawPointSection || !pointControls[ind]}
               on={pointControls[ind].state}
               onToggle={(val) => {
