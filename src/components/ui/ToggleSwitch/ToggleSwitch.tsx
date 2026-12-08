@@ -19,7 +19,7 @@ const thumbStyle = {
 
 const ToggleTooltip = ({ content }: ToggleSwitchTooltipProps) => {
   return (
-    <div className="tooltip tooltip-bottom">
+    <div className="tooltip tooltip-right">
       <div className="tooltip-content z-100 w-100 text-left">{content}</div>
       <div className="flex items-center justify-center jus w-4 h-4 rounded-full border border-white text-center text-white opacity-85">
         <span className="text-sm">?</span>
@@ -38,9 +38,9 @@ const SwitchButton = ({ checked, onChange }: SwitchProps) => {
   }`;
 
   return (
-    <div className="flex flex-row items-center">
+    <div className="flex flex-row items-center px-1">
       <button
-        className="bg-transparent! border-0 p-0 m-0 cursor-pointer h-10 w-16 flex items-center justify-center"
+        className="bg-transparent! border-0 p-0 m-0 cursor-pointer h-10 w-13 flex items-center justify-center"
         onClick={() => onChange()}
       >
         <input type="checkbox" className="hidden" checked={checked} />
