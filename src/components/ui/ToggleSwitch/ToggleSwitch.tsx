@@ -43,7 +43,7 @@ const SwitchButton = ({ checked, onChange }: SwitchProps) => {
         className="bg-transparent! border-0 p-0 m-0 cursor-pointer h-10 w-13 flex items-center justify-center"
         onClick={() => onChange()}
       >
-        <input type="checkbox" className="hidden" checked={checked} />
+        <input type="checkbox" className="hidden" checked={checked} readOnly />
         <span className="h-9 w-11 z-10 flex items-center justify-end">
           <span className={trackStyleClass}>
             <span className={thumbStyleClass} />
