@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { ScatterplotLayer } from "@deck.gl/layers";
+import { ScatterplotLayer, ScatterplotLayerProps } from "@deck.gl/layers";
 
 import { visualizationConfig } from "@assets/visualizationConfig";
 import { useTooltipState, useVisualizationStore } from "@store/store";
@@ -10,6 +10,7 @@ import type { RGBAColor } from "@deck.gl/core";
 import type { PointData } from "./usePointRendering.types";
 
 import marsLocaleData from "@assets/marsLocaleData.json";
+import { PickInfo } from "@deck.gl/core/lib/deck";
 
 function hexToRGB(hex: string): RGBAColor {
   const [r, g, b] = hex.match(/\w\w/g)!.map((c) => parseInt(c, 16));
@@ -35,6 +36,37 @@ const usePointRendering = () => {
     useVisualizationStore();
   const { updateTooltipData } = useTooltipState();
 
+  const setTooltipContent = useCallback(
+    (info: PickInfo<Required<ScatterplotLayerProps<PointData>>>) => {
+      const data = info.object as unknown as PointData;
+
+      //@ts-expect-error viewport exists, but not in the type
+      const zoom = info.viewport.zoom;
+      const pickRadius = 60 + 10 * zoom;
+
+      const infoPixPoint = { x: info.x, y: info.y };
+      //@ts-expect-error viewport exists, but not in the type
+      const dataPixPoint = info.viewport.project([data.point.x, data.point.y]);
+
+      const pixDist = getPickDistance(infoPixPoint, {
+        x: dataPixPoint[0],
+        y: dataPixPoint[1],
+      });
+      if (pixDist > pickRadius) {
+        updateTooltipData(null);
+        return;
+      }
+      updateTooltipData({
+        point: { x: info.x, y: info.y },
+        data: {
+          name: data.name,
+          description: data.description ?? "",
+        },
+      });
+    },
+    [updateTooltipData],
+  );
+
   const createPointLayers = useCallback((): DeckLayer[] => {
     const result: DeckLayer[] = [];
     if (!master || !drawPointSection) return [];
@@ -58,35 +90,7 @@ const usePointRendering = () => {
           pickable: true,
           onHover: (info) => {
             if (info.object && info.x && info.y && info.coordinate) {
-              const data = info.object as unknown as PointData;
-
-              //@ts-expect-error viewport exists, but not in the type
-              const zoom = info.viewport.zoom;
-              const pickRadius = 60 + 10 * zoom;
-
-              const infoPixPoint = { x: info.x, y: info.y };
-              //@ts-expect-error viewport exists, but not in the type
-              const dataPixPoint = info.viewport.project([
-                data.point.x,
-                data.point.y,
-              ]);
-
-              const pixDist = getPickDistance(infoPixPoint, {
-                x: dataPixPoint[0],
-                y: dataPixPoint[1],
-              });
-              if (pixDist > pickRadius) {
-                updateTooltipData(null);
-                return;
-              }
-
-              updateTooltipData({
-                point: { x: info.x, y: info.y },
-                data: {
-                  name: data.name,
-                  description: data.description ?? "",
-                },
-              });
+              setTooltipContent(info);
             } else {
               updateTooltipData(null);
             }
@@ -113,14 +117,7 @@ const usePointRendering = () => {
           pickable: true,
           onHover: (info) => {
             if (info.object && info.x && info.y) {
-              const data = info.object as unknown as PointData;
-              updateTooltipData({
-                point: { x: info.x, y: info.y },
-                data: {
-                  name: data.name,
-                  description: data.description ?? "",
-                },
-              });
+              setTooltipContent(info);
             } else {
               updateTooltipData(null);
             }
@@ -137,6 +134,7 @@ const usePointRendering = () => {
     missionSites,
     mountains,
     pointLayers,
+    setTooltipContent,
     updateTooltipData,
   ]);
 
