@@ -19,7 +19,7 @@ const thumbStyle = {
 
 const ToggleTooltip = ({ content }: ToggleSwitchTooltipProps) => {
   return (
-    <div className="tooltip tooltip-right">
+    <div className="tooltip tooltip-right cursor-help">
       <div className="tooltip-content z-100 w-100 text-left">{content}</div>
       <div className="flex items-center justify-center jus w-4 h-4 rounded-full border border-white text-center text-white opacity-85">
         <span className="text-sm">?</span>
